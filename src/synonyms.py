@@ -69,7 +69,9 @@ def run_similarity_test(filename, semantic_descriptors, similarity_fn):
     questions = []
     with open(filename, 'r', encoding='latin1') as file:
         for line in file.readlines():
-            questions.append(line.split())
+            question = line.split()
+            if len(question) > 2:
+                questions.append(question)
     count = 0
     for question in questions:
         choices = question[2:]
